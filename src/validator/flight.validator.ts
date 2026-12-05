@@ -44,7 +44,7 @@ export const isValidQueryParams = (query: Record<string, unknown>): boolean => {
 };
 export const isValidSortByDepatureTime = (sortKey: string): boolean => {
   if (typeof sortKey !== "string") return false;
-  return sortKey === "departureTime";
+  return sortKey === "departureTime" || sortKey === "arrivalTime";
 };
 
 export const isValidOriginDestination = (route: {
