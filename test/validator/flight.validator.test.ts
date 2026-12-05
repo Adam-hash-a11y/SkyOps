@@ -339,7 +339,7 @@ describe("test isValidSortByDepartureTime validator function", () => {
 
   it("should return false for invalid sort key", () => {
     // Given
-    const sortKey = "arrivalTime";
+    const sortKey = "flyingTime"  ;
 
     // When
     const result = isValidSortByDepatureTime(sortKey);
