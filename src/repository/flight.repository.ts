@@ -38,9 +38,14 @@ export const findFlightsByFilters = async (filters: {
   if (filters.status) {
     filter.status = filters.status;
   }
-  return await FlightModel.find(filter).sort(
-    filters.sortBy === "departureTime" ? { "schedule.departureTime": 1 } : {},
-  );
+
+  let sort = {};
+  if (filters.sortBy === "departureTime") {
+    sort = { "schedule.departureTime": 1 };
+  } else if (filters.sortBy === "arrivalTime") {
+    sort = { "schedule.arrivalTime": 1 };
+  }
+  return await FlightModel.find(filter).sort(sort);
 };
 
 export const deleteFlightByNumber = async (flightNumber: string) => {
