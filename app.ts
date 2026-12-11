@@ -3,6 +3,7 @@ import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { router } from "./src/routes";
 import cors from "cors";
+import { connectDB } from "./src/config/database";
 
 export const app = express();
 
@@ -61,4 +62,11 @@ app.get("/", (req, res) => {
   res.status(200).json({ message: "Welcome to Skyops" });
 });
 
+app.use("/api", async (req, res, next) => {
+  await connectDB();
+  next();
+});
+
 app.use("/api", router);
+
+export default app;
