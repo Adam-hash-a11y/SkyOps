@@ -1,12 +1,21 @@
 import mongoose from "mongoose";
 
+let connecting: Promise<typeof mongoose> | null = null;
+
 export async function connectDB(): Promise<void> {
   const uri = process.env.MONGO_URI as string;
 
+  if (mongoose.connection.readyState === 1) return;
+
+  if (!connecting) {
+    connecting = mongoose.connect(uri);
+  }
+
   try {
-    await mongoose.connect(uri);
-    console.log("Connected to local MongoDB successfully");
+    await connecting;
+    console.log("Connected to MongoDB successfully");
   } catch (err) {
+    connecting = null;
     console.error("Connection error:", err);
   }
 }
