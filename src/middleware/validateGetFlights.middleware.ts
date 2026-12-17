@@ -24,7 +24,7 @@ export const validateGetFlights = (
   }
   if (sortBy && !isValidSortByDepatureTime(sortBy as string)) {
     return res.status(400).json({
-      message: "sorting must be departureTime",
+      message: "sorting must be departureTime or arrivalTime",
     });
   }
   if (origin && !isValidIATA(origin as string)) {

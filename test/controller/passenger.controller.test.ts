@@ -5,6 +5,7 @@ import { app } from "../../app";
 import * as passengerService from "../../src/service/passengerService";
 
 jest.mock("../../src/service/passengerService");
+jest.mock("../../src/config/database", () => ({ connectDB: jest.fn() }));
 
 const mockedCreatePassengerService = jest.mocked(
   passengerService.createPassengerService,
