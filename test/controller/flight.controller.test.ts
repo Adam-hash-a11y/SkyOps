@@ -5,6 +5,7 @@ import { app } from "../../app";
 import * as flightService from "../../src/service/flightService";
 
 jest.mock("../../src/service/flightService");
+jest.mock("../../src/config/database", () => ({ connectDB: jest.fn() }));
 
 const mockedCreateFlightService = jest.mocked(
   flightService.createFlightService,
@@ -23,7 +24,7 @@ const mockedDeleteFlightService = jest.mocked(
 );
 const mockedGetFreeSeatsService = jest.mocked(
   flightService.getFreeSeatsService,
-); // NEW
+);
 
 const validBody = {
   flightNumber: "SKYOPS-101",
