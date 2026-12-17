@@ -1,17 +1,21 @@
 import { Request, Response } from "express";
-import jwt from "jsonwebtoken";
+import { loginService, registerService } from "../service/authService";
+import { UserBody } from "../types/user.types";
 
-export function generateToken(req: Request, res: Response) {
+export const register = async (req: Request, res: Response) => {
   try {
-    const token = jwt.sign(
-      { user: "skyops" },
-      process.env.JWT_SECRET as string,
-      { expiresIn: "1h" },
-    );
+    const result = await registerService(req.body as UserBody);
+    return res.status(201).json({ user: result });
+  } catch (error) {
+    return res.status(409).json({ message: (error as Error).message });
+  }
+};
 
+export const login = async (req: Request, res: Response) => {
+  try {
+    const token = await loginService(req.body as UserBody);
     return res.status(200).json({ token });
   } catch (error) {
-    console.error(error);
-    return res.status(500).json({ error });
+    return res.status(401).json({ message: (error as Error).message });
   }
-}
+};

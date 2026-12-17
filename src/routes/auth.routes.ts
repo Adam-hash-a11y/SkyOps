@@ -1,5 +1,9 @@
 import express from "express";
-import { generateToken } from "../controller/auth.controller";
-export const authRouter = express.Router();
+import { login, register } from "../controller/auth.controller";
+import { validateUser } from "../middleware/validateUser.middleware";
 
-authRouter.get("/", generateToken);
+export const authRouter = express.Router();
+export const registerRouter = express.Router();
+
+authRouter.post("/", validateUser, login);
+registerRouter.post("/", validateUser, register);

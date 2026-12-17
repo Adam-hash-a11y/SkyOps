@@ -9,6 +9,7 @@ import * as passengerRepository from "../../src/repository/passenger.repository"
 jest.mock("../../src/service/ticketService");
 jest.mock("../../src/repository/flight.repository");
 jest.mock("../../src/repository/passenger.repository");
+jest.mock("../../src/config/database", () => ({ connectDB: jest.fn() }));
 
 const mockedBookTicket = jest.mocked(ticketService.bookTicketService);
 const mockedGetTickets = jest.mocked(ticketService.getTicketsService);
